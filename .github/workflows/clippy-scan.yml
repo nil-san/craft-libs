@@ -1,0 +1,25 @@
+name: Clippy scan
+
+on:
+  push:
+    branches: [tmp/clippy-scan]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    uses: storytold/craft-common-actions/.github/workflows/gate.yml@main
+    with:
+      os: '["ubuntu-latest"]'
+      packages: mesa-vulkan-drivers libvulkan1 libdbus-1-dev
+      craft-fonts-ref: b076417b5880bd4154bd22f00695b1d28c6bea83
+      tools: ""
+      timeout-minutes: 60
+      lint-cache: false
+      lint-command: |
+        set -x
+        cargo clippy --workspace --all-targets --locked --message-format=short -- --cap-lints warn 2>&1 || true
+        cargo clippy --workspace --all-targets --all-features --locked --message-format=short -- --cap-lints warn 2>&1 || true
+      command: "true"
