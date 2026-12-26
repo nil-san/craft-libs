@@ -625,7 +625,10 @@ fn paint_picture(cx: &ContentPainterCx<'_>, cell: Rect, texture: &CachedTexture,
     let size = texture.size_vec2();
     let full = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
     let (target, fit) = match paint.fit {
-        ThumbFit::Contain => (fit_rect(cell, size).round_to_pixels(cx.pixels_per_point()), full),
+        ThumbFit::Contain => {
+            let fitted = fit_rect(cell, size);
+            (if paint.exact_bounds { fitted } else { fitted.round_to_pixels(cx.pixels_per_point()) }, full)
+        }
         ThumbFit::Cover => (cell, cover_uv(cell, size)),
         ThumbFit::Fill => (cell, full),
     };

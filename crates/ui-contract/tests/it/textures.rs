@@ -653,4 +653,5 @@ fn exact_bounds_keeps_a_fractional_fill_while_default_fits_round() {
     assert!(near(drawn(ThumbFit::Cover, false), rounded), "Cover rounds its bounds");
     assert!(near(drawn(ThumbFit::Contain, false), rounded), "Contain rounds its bounds");
     assert!(near(drawn(ThumbFit::Fill, true), rect), "exact_bounds keeps the fractional Fill rect");
+    assert!(near(drawn(ThumbFit::Contain, true), rect), "exact_bounds keeps the fractional Contain rect");
 }
